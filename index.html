@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -106,7 +106,7 @@
     .secret-admin { cursor: pointer; user-select: none; }
 
     /* MOBILE BOTTOM NAV */
-    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 440px; margin: 0 auto; height: 60px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 4px; z-index: 85; }
+    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 440px; margin: 0 auto; height: 60px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(2, 1fr); align-items: center; padding: 4px; z-index: 85; }
     .bnav-btn { height: 50px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 800; color: var(--text-muted); }
     .bnav-btn.active { background: var(--accent); color: #052E16; }
 
@@ -156,13 +156,11 @@
       </button>
       <nav class="nav-links">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')" id="dn-home">Home</button>
-        <button class="nav-btn" data-tab="projects" onclick="switchTab('projects')" id="dn-projects">Projects</button>
-        <button class="nav-btn" data-tab="templates" onclick="switchTab('templates')" id="dn-templates">Templates</button>
         <button class="nav-btn" data-tab="contact" onclick="switchTab('contact')" id="dn-contact">Contact</button>
       </nav>
       <div class="hdr-actions">
         <button class="icon-btn" id="btn-lang" onclick="toggleLang()">አማ</button>
-        <button class="icon-btn" id="btn-theme" onclick="toggleTheme()">☀️</button>
+        <button class="icon-btn" id="btn-theme" onclick="toggleTheme()">🌙</button>
       </div>
     </div>
   </header>
@@ -175,8 +173,8 @@
         <h1 id="h-title">Modern <span>Websites</span> for Your Business</h1>
         <p id="h-sub">We design and build clean, fast, mobile-friendly websites tailored for cafes, hotels, shops, and growing businesses.</p>
         <div class="hero-ctas">
-          <button class="btn-primary" onclick="switchTab('projects')" id="h-cta1">View Live Projects →</button>
-          <button class="btn-outline" onclick="switchTab('templates')" id="h-cta2">Templates for Sale</button>
+          <button class="btn-primary" onclick="switchTab('contact')" id="h-cta1">Contact Us →</button>
+          <a href="tel:0990120100" class="btn-outline" id="h-cta2">📞 0990120100</a>
         </div>
       </div>
 
@@ -195,36 +193,24 @@
         </div>
       </div>
 
-      <div class="sec-head">
-        <h2 class="sec-title" id="home-feat-title">Featured Work</h2>
-        <button class="badge-cnt" onclick="switchTab('projects')" id="home-see-all">See All →</button>
-      </div>
-      <div class="cards-grid" id="home-projects-grid"></div>
-    </section>
-
-    <!-- TAB 2: PROJECTS -->
-    <section class="tab-panel" id="tab-projects">
-      <div class="sec-head">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <h2 class="sec-title" id="p-title">Completed Websites</h2>
+      <div id="home-projects-wrap" style="display:none;">
+        <div class="sec-head">
+          <h2 class="sec-title" id="home-feat-title">Completed Websites</h2>
           <span class="badge-cnt" id="p-count">0</span>
         </div>
-        <button class="btn-primary" id="btn-add-proj-inline" style="display:none;padding:7px 14px;font-size:12px;" onclick="openEditor('project', null)">+ Add</button>
+        <div class="cards-grid" id="home-projects-grid"></div>
       </div>
-      <div class="cards-grid" id="projects-grid"></div>
-    </section>
 
-    <!-- TAB 3: TEMPLATES FOR SALE -->
-    <section class="tab-panel" id="tab-templates">
-      <div class="sec-head">
-        <div style="display:flex;align-items:center;gap:8px;">
+      <div id="home-templates-wrap" style="display:none;margin-top:22px;">
+        <div class="sec-head">
           <h2 class="sec-title" id="t-title">Ready-Made Templates</h2>
           <span class="badge-cnt" id="t-count">0</span>
         </div>
-        <button class="btn-primary" id="btn-add-tmpl-inline" style="display:none;padding:7px 14px;font-size:12px;" onclick="openEditor('template', null)">+ Add</button>
+        <div class="cards-grid" id="templates-grid"></div>
       </div>
-      <div class="cards-grid" id="templates-grid"></div>
     </section>
+
+
 
     <!-- TAB 4: CONTACT -->
     <section class="tab-panel" id="tab-contact">
@@ -248,12 +234,6 @@
   <nav class="bottom-nav">
     <button class="bnav-btn active" data-tab="home" onclick="switchTab('home')">
       <span>🏠</span><span id="bn-home">Home</span>
-    </button>
-    <button class="bnav-btn" data-tab="projects" onclick="switchTab('projects')">
-      <span>💼</span><span id="bn-projects">Projects</span>
-    </button>
-    <button class="bnav-btn" data-tab="templates" onclick="switchTab('templates')">
-      <span>🛍️</span><span id="bn-templates">Templates</span>
     </button>
     <button class="bnav-btn" data-tab="contact" onclick="switchTab('contact')">
       <span>📞</span><span id="bn-contact">Contact</span>
@@ -279,45 +259,8 @@
     // =========================================================================
     const OWNER_PIN = "1234"; // Change this PIN as you like
 
-    const DEFAULT_PROJECTS = [
-      {
-        id: "p1",
-        tag: "Cafe & QR System",
-        title: { en: "Nova Coffee — Kombolcha", am: "ኖቫ ኮፊ — ኮምቦልቻ" },
-        desc: { en: "Full QR table ordering (20 tables), outside delivery with payment screenshots, live order status & owner admin panel.", am: "ባለ 20 ጠረጴዛ QR ማዘዣ፣ የውጭ ዴሊቨሪ ከክፍያ ስክሪንሹት ጋር፣ Live Order Status እና የባለቤት ቁጥጥር ፓነል።" },
-        url: "https://abuditech.github.io/nova-coffee/",
-        image: ""
-      },
-      {
-        id: "p2",
-        tag: "Local Marketplace",
-        title: { en: "Wollo Market Directory", am: "ወሎ ማርኬት" },
-        desc: { en: "Multi-language online shopping directory serving Kombolcha, Dessie, Harbu & Kemise with dark mode and category filtering.", am: "ኮምቦልቻ፣ ደሴ፣ ሀርቡ እና ከሚሴን የሚያገናኝ ዘመናዊ የኦንላይን ገበያ ዌብሳይት።" },
-        url: "https://wollomarket.github.io/wollo-market/",
-        image: ""
-      }
-    ];
-
-    const DEFAULT_TEMPLATES = [
-      {
-        id: "t1",
-        tag: "Cafe / Restaurant",
-        price: 5500,
-        title: { en: "Smart Cafe & QR Ordering Template", am: "የካፌ እና ሬስቶራንት QR ቴምፕሌት" },
-        desc: { en: "Ready-to-launch cafe system with 2 Telegram bots, 20 table QR stickers, Firebase live sync & owner password control.", am: "በ2 ቴሌግራም ቦት፣ 20 የጠረጴዛ QR ኮዶች እና የባለቤት ማስተካከያ ፓነል የተሟላ የካፌ ሲስተም።" },
-        demoUrl: "https://abuditech.github.io/nova-coffee/",
-        image: ""
-      },
-      {
-        id: "t2",
-        tag: "E-Commerce Store",
-        price: 4500,
-        title: { en: "Modern Retail & Perfume Storefront", am: "የሱቅ እና ኦንላይን መሸጫ ቴምፕሌት" },
-        desc: { en: "Sleek product showcase with cart, instant Telegram/WhatsApp checkout, and easy gallery photo uploads.", am: "ለሱቆች እና ለእቃ ሻጮች የተዘጋጀ ፈጣን የኦንላይን መሸጫ ዌብሳይት።" },
-        demoUrl: "https://wollomarket.github.io/real-perfumes-demo/",
-        image: ""
-      }
-    ];
+    const DEFAULT_PROJECTS = [];
+    const DEFAULT_TEMPLATES = [];
 
     const DEFAULT_SITE = {
       hTitle: { en: "Modern Websites for Your Business", am: "ዘመናዊ ዌብሳይቶች ለቢዝነስዎ" },
@@ -329,7 +272,7 @@
       en: {
         langBtn: "አማ", home: "Home", projects: "Projects", templates: "Templates", contact: "Contact",
         hPill: "⚡ Digital Web Solutions • Ethiopia",
-        hCta1: "View Live Projects →", hCta2: "Templates for Sale",
+        hCta1: "Contact Us →", hCta2: "📞 0990120100",
         st1: "Fast & Modern", st2: "Mobile-First", st3: "Owner Control",
         feat: "Featured Work", seeAll: "See All →",
         pTitle: "Completed Websites", tTitle: "Ready-Made Templates",
@@ -339,7 +282,7 @@
       am: {
         langBtn: "EN", home: "መነሻ", projects: "ስራዎች", templates: "ቴምፕሌቶች", contact: "ያግኙን",
         hPill: "⚡ ዘመናዊ የዌብሳይት አገልግሎት • ኢትዮጵያ",
-        hCta1: "የተሰሩ ስራዎችን ይዩ →", hCta2: "የሚሸጡ ቴምፕሌቶች",
+        hCta1: "ያግኙን →", hCta2: "📞 0990120100",
         st1: "ፈጣንና ዘመናዊ", st2: "ለስልክ ምቹ", st3: "ሙሉ ቁጥጥር",
         feat: "ተመራጭ ስራዎች", seeAll: "ሁሉንም ይዩ →",
         pTitle: "የተሰሩ ዌብሳይቶች", tTitle: "የሚሸጡ ቴምፕሌቶች",
@@ -352,9 +295,9 @@
     function writeLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
     let SITE = Object.assign({}, DEFAULT_SITE, readLS("at_site_v1", {}));
-    let PROJECTS = readLS("at_projects_v1", DEFAULT_PROJECTS);
-    let TEMPLATES = readLS("at_templates_v1", DEFAULT_TEMPLATES);
-    let state = { lang: readLS("at_lang_v1", "en"), theme: readLS("at_theme_v1", "dark"), tab: "home", admin: false, taps: 0, tapTimer: null };
+    let PROJECTS = readLS("at_projects_v2", DEFAULT_PROJECTS);
+    let TEMPLATES = readLS("at_templates_v2", DEFAULT_TEMPLATES);
+    let state = { lang: readLS("at_lang_v1", "en"), theme: readLS("at_theme_v2", "light"), tab: "home", admin: false, taps: 0, tapTimer: null };
     let tempPhoto = "";
 
     const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -371,7 +314,7 @@
       document.documentElement.setAttribute("data-theme", state.theme);
       document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
     }
-    function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; writeLS("at_theme_v1", state.theme); applyTheme(); }
+    function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; writeLS("at_theme_v2", state.theme); applyTheme(); }
     function toggleLang() { state.lang = state.lang === "en" ? "am" : "en"; writeLS("at_lang_v1", state.lang); renderAll(); }
 
     function switchTab(tab) {
@@ -383,7 +326,7 @@
 
     function renderTexts() {
       document.getElementById("btn-lang").textContent = t("langBtn");
-      ["home","projects","templates","contact"].forEach(k => {
+      ["home","contact"].forEach(k => {
         document.getElementById("dn-" + k).textContent = t(k);
         document.getElementById("bn-" + k).textContent = t(k);
       });
@@ -395,9 +338,7 @@
       document.getElementById("st-1").textContent = t("st1");
       document.getElementById("st-2").textContent = t("st2");
       document.getElementById("st-3").textContent = t("st3");
-      document.getElementById("home-feat-title").textContent = t("feat");
-      document.getElementById("home-see-all").textContent = t("seeAll");
-      document.getElementById("p-title").textContent = t("pTitle");
+      document.getElementById("home-feat-title").textContent = t("pTitle");
       document.getElementById("t-title").textContent = t("tTitle");
       document.getElementById("c-title").textContent = t("cTitle");
       document.getElementById("c-sub").textContent = lv(SITE.cSub);
@@ -445,10 +386,9 @@
     function renderLists() {
       document.getElementById("p-count").textContent = PROJECTS.length;
       document.getElementById("t-count").textContent = TEMPLATES.length;
-      document.getElementById("btn-add-proj-inline").style.display = state.admin ? "inline-flex" : "none";
-      document.getElementById("btn-add-tmpl-inline").style.display = state.admin ? "inline-flex" : "none";
-      document.getElementById("home-projects-grid").innerHTML = PROJECTS.slice(0, 3).map((p, i) => projectCardHtml(p, i)).join("");
-      document.getElementById("projects-grid").innerHTML = PROJECTS.map((p, i) => projectCardHtml(p, i)).join("");
+      document.getElementById("home-projects-wrap").style.display = PROJECTS.length ? "block" : "none";
+      document.getElementById("home-templates-wrap").style.display = TEMPLATES.length ? "block" : "none";
+      document.getElementById("home-projects-grid").innerHTML = PROJECTS.map((p, i) => projectCardHtml(p, i)).join("");
       document.getElementById("templates-grid").innerHTML = TEMPLATES.map((tm, i) => templateCardHtml(tm, i)).join("");
     }
 
@@ -529,19 +469,19 @@
       if (isP) {
         obj.url = document.getElementById("ed-url").value.trim() || "#";
         if (idx >= 0) PROJECTS[idx] = obj; else PROJECTS.unshift(obj);
-        writeLS("at_projects_v1", PROJECTS);
+        writeLS("at_projects_v2", PROJECTS);
       } else {
         obj.price = Number(document.getElementById("ed-price").value) || 0;
         obj.demoUrl = document.getElementById("ed-url").value.trim() || "#";
         if (idx >= 0) TEMPLATES[idx] = obj; else TEMPLATES.unshift(obj);
-        writeLS("at_templates_v1", TEMPLATES);
+        writeLS("at_templates_v2", TEMPLATES);
       }
       renderLists(); closeModal(); toast("✓ Saved!");
     }
 
     function delItem(type, idx) {
-      if (type === "project") { PROJECTS.splice(idx, 1); writeLS("at_projects_v1", PROJECTS); }
-      else { TEMPLATES.splice(idx, 1); writeLS("at_templates_v1", TEMPLATES); }
+      if (type === "project") { PROJECTS.splice(idx, 1); writeLS("at_projects_v2", PROJECTS); }
+      else { TEMPLATES.splice(idx, 1); writeLS("at_templates_v2", TEMPLATES); }
       renderLists(); toast("Deleted");
     }
 
